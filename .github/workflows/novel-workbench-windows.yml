@@ -1,0 +1,55 @@
+name: Novel Workbench Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/novel-workbench
+    paths:
+      - 'novel-workbench/**'
+      - '.github/workflows/novel-workbench-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: novel-workbench
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: novel-workbench/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build Windows packages
+        run: npm run build:win
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: novel-workbench-windows
+          path: |
+            novel-workbench/release/*.exe
+            novel-workbench/release/*.blockmap
+          if-no-files-found: error
