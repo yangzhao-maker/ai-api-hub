@@ -1,0 +1,55 @@
+import i18n from 'i18next'
+import { initReactI18next } from 'react-i18next'
+
+void i18n.use(initReactI18next).init({
+  lng: 'zh',
+  fallbackLng: 'zh',
+  interpolation: { escapeValue: false },
+  resources: {
+    zh: {
+      translation: {
+        appName: '砚台',
+        appSubtitle: '小说工作台',
+        currentBook: '当前作品',
+        unnamedBook: '未命名新书',
+        chapters: '章节',
+        currentChapter: '当前章节',
+        styleProfile: '我的文风',
+        importedSamples: '已学习 {{count}} 篇旧稿',
+        noSamples: '尚未导入真人旧稿',
+        importSamples: '导入旧稿',
+        open: '打开',
+        save: '保存',
+        saveAs: '另存为',
+        analyze: '开始检查',
+        editor: '创作',
+        inspection: '检查视图',
+        placeholder: '在这里写下或粘贴你的章节……',
+        riskTitle: 'AI 腔风险',
+        riskHint: '这是写作风险提示，不等同于任何平台的最终判定。',
+        flaggedParagraphs: '风险段落',
+        characters: '正文字符',
+        findings: '发现问题',
+        clean: '暂未发现明显问题',
+        cleanHint: '可以继续写。检查器会重点关注模板句、过度解释和节奏同质化。',
+        selectIssue: '选择一处问题',
+        selectIssueHint: '点击检查视图中的段落，查看具体原因和替换思路。',
+        why: '为什么像 AI',
+        evidence: '触发片段',
+        alternatives: '替换思路',
+        apply: '应用',
+        saved: '已保存',
+        unsaved: '有未保存修改',
+        localOnly: '内容仅在本机处理',
+        high: '高风险',
+        medium: '需留意',
+        low: '自然',
+        styleAverage: '平均句长 {{count}} 字',
+        styleDialogue: '对白占比 {{count}}%',
+        styleShortParagraph: '短段占比 {{count}}%',
+      },
+    },
+  },
+})
+
+export default i18n
